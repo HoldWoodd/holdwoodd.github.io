@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joe Chen · Project Portfolio</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f2e9; color: #20251e; font: 16px/1.65 system-ui, sans-serif; }
+  main { width: min(1080px, calc(100% - 40px)); margin: auto; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid #b8bcb0; }
+  nav { display: flex; gap: 20px; }
+  a { color: inherit; text-underline-offset: .25em; }
+  h1 { font-size: clamp(3rem, 11vw, 8rem); line-height: 1; letter-spacing: -.075em; margin: 0; }
+  .intro { padding: clamp(48px, 9vw, 112px) 0 44px; }
+  .intro p { font-size: clamp(1.05rem, 2vw, 1.4rem); }
+  .projects { display: grid; gap: 24px; }
+  article { padding: clamp(20px, 4vw, 44px); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; border-top: 5px solid; }
+  article:nth-child(even) figure { order: -1; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; }
+  @font-face { font-family: Xingyu; src: url("../assets/Xingyu-VF.ttf") format("truetype"); }
+  .game-title { font: 3rem/1 Xingyu, sans-serif; letter-spacing: 0; }
+  article p { margin: 0 0 24px; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.12; margin: 0 0 16px; }
+  .moon { background: #dce5d4; border-color: #536c49; }
+  .game { background: #25231c; border-color: #d9b977; color: #f4db9d; }
+  .gallery { background: #e4e0f2; border-color: #665490; }
+  .action { align-self: start; margin-top: auto; font-weight: 700; }
+  footer { margin-top: 40px; padding: 20px 0; border-top: 1px solid #b8bcb0; }
+  @media (max-width: 700px) {
+    .projects { grid-template-columns: 1fr; }
+    article { grid-template-columns: 1fr; gap: 16px; }
+    article:nth-child(even) figure { order: 0; }
+  }
+</style>
+<main>
+  <header>
+    <strong>Project Portfolio</strong>
+    <nav aria-label="Quick links">
+      <a href="#game-details">7game details</a>
+      <a href="https://github.com/HoldWoodd">GitHub (@HoldWoodd)</a>
+    </nav>
+  </header>
+  <section class="intro" aria-labelledby="name">
+    <h1 id="name">Joe Chen</h1>
+    <p>Lunar landing simulations, multiplayer browser games, and computer graphics.</p>
+  </section>
+  <section class="projects" aria-label="Selected projects">
+    <article class="moon">
+      <div>
+      <h2>Moonlander</h2>
+      <p>A physics-based simulation for studying autonomous lunar landing. I trained reinforcement learning policies for individual spacecraft and shared policies across multiple designs, then evaluated landing performance under changes in payload and engine behavior.</p>
+      <a class="action" href="https://holdwoodd.github.io/LunarLander/">View the Moonlander project</a>
+      </div>
+      <figure><img src="https://holdwoodd.github.io/LunarLander/media/specialists_four_panel.gif" alt="Four spacecraft performing simulated landings"></figure>
+    </article>
+    <article class="game">
+      <div>
+      <h2 class="game-title" aria-label="7game">󷀱󷉦󷗅</h2>
+      <p>An unofficial expansion of the mahjong-like minigame in <cite>Message from Aliens</cite>. Fans of the original can play head-to-head online using room codes, track which cards they have already seen, and spectate live matches.</p>
+      <details id="game-details">
+        <summary class="action">Show game details</summary>
+        <ol>
+          <li>To start a match, you need two players. Player 1 clicks the first button on the left to create a room.</li>
+          <li>Player 1 sends Player 2 the three-digit room code shown in the upper-left corner. Player 2 enters it in the join field on the left.</li>
+        </ol>
+        <p>For the full rules, see the minigame instructions in <cite>Message From Aliens</cite>.</p>
+        <p>The entire game interface uses the original game's alien language. Players unfamiliar with the original may find the interface difficult to read.</p>
+        <p>Player accounts and leaderboards are in development.</p>
+        <p><a href="https://store.steampowered.com/app/1858720/Message_From_Aliens/">Original game on Steam</a></p>
+        <a class="action" href="https://holdwoodd.github.io/7game/">Play in your browser</a>
+      </details>
+      </div>
+      <figure><img src="7game.png" alt="7game multiplayer board with alien glyphs and a visible hand" loading="lazy"></figure>
+    </article>
+    <article class="gallery">
+      <div>
+      <h2>Ray Tracing /<br>Path Tracing Gallery</h2>
+      <p>A gallery of ray-traced and path-traced artwork showcasing lighting, materials, and reflections.</p>
+      <a class="action" href="gallery.html">Explore the gallery</a>
+      </div>
+      <figure><img src="path-tracing.png" alt="Path-traced scene from We Have Conquered CG Again" loading="lazy"></figure>
+    </article>
+  </section>
+  <footer>Joe Chen</footer>
+</main>
+</html>

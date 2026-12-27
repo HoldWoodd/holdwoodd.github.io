@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rendering Gallery · Joe Chen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f2e9; color: #20251e; font: 16px/1.6 system-ui, sans-serif; }
+  main { max-width: 1300px; margin: auto; padding: 24px; }
+  a { color: inherit; }
+  h1 { font-size: clamp(2rem, 5vw, 4rem); line-height: 1; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .strip { display: flex; gap: 10px; overflow-x: auto; padding: 5px 5px 14px; }
+  button { flex: 0 0 116px; padding: 3px; border: 2px solid transparent; background: #e5e3da; cursor: pointer; color: inherit; }
+  button[aria-pressed="true"] { border-color: #3c6653; }
+  button img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #232825; display: block; }
+  button span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  aside { position: sticky; top: 20px; padding: 16px; background: #e5e3da; }
+  aside img { width: 100%; display: block; }
+  aside img[hidden] { display: none; }
+  #category { font-weight: 700; }
+  #reference { margin: 16px 0 0; }
+  #reference img { margin-top: 6px; }
+  .videos { margin-bottom: 36px; }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+  video { width: 100%; display: block; background: #20251e; }
+  @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } aside { position: static; } }
+</style>
+<main>
+  <a href="index.html">← Joe Chen</a>
+  <h1>Ray Tracing / Path Tracing Gallery</h1>
+  <section class="videos" aria-labelledby="video-title">
+    <h2 id="video-title">Videos</h2>
+    <div class="video-grid">
+      <div><h3>Earth</h3><video controls autoplay loop muted playsinline src="selected-media/earth.mp4"></video></div>
+      <div><h3>2D Photon Tracing</h3><video controls playsinline preload="metadata" src="selected-media/photon.mp4"></video></div>
+    </div>
+  </section>
+  <div class="layout">
+    <div id="rows"></div>
+    <aside aria-labelledby="work-title">
+      <p id="category"></p>
+      <a id="image-link"><img id="preview" alt="" hidden></a>
+      <div aria-live="polite">
+        <h2 id="work-title">Select an image</h2>
+        <p id="description"></p>
+        <figure id="reference" hidden><figcaption>Jimbo · Original photograph</figcaption><img alt="Original photograph of Jimbo"></figure>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="gallery-data.js"></script>
+<script>
+  const categories = {
+    PT: ["Path Tracing", "Path-traced rendering"],
+    "2DRT": ["2D Ray Tracer", "Two-dimensional ray tracing"],
+    RT_phong: ["3D Ray Tracer (Phong Model)", "Ray-traced rendering from the Phong renderer project"],
+  };
+  const rows = document.querySelector("#rows");
+  const preview = document.querySelector("#preview");
+  let selected;
+  function showWork(work, button) {
+    selected?.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-pressed", "true");
+    selected = button;
+    const [category, method] = categories[work.category];
+    preview.src = work.image;
+    preview.alt = work.title;
+    preview.hidden = false;
+    document.querySelector("#image-link").href = work.image;
+    document.querySelector("#category").textContent = category;
+    document.querySelector("#work-title").textContent = work.title;
+    const reference = document.querySelector("#reference");
+    reference.hidden = !work.reference;
+    if (work.reference) reference.querySelector("img").src = work.reference;
+    document.querySelector("#description").textContent = work.reference
+      ? "A two-dimensional ray tracing composition based on the original photograph below."
+      : method + ".";
+  }
+  for (const [key, [label]] of Object.entries(categories)) {
+    const section = document.createElement("section");
+    const heading = document.createElement("h2");
+    heading.textContent = label;
+    const strip = document.createElement("div");
+    strip.className = "strip";
+    section.append(heading, strip);
+    rows.append(section);
+    for (const work of galleryWorks.filter(work => work.category === key)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-pressed", "false");
+      const thumbnail = new Image();
+      thumbnail.src = work.thumb;
+      thumbnail.alt = "";
+      thumbnail.loading = "lazy";
+      const name = document.createElement("span");
+      name.textContent = work.title;
+      button.append(thumbnail, name);
+      button.addEventListener("click", () => {
+        showWork(work, button);
+        if (matchMedia("(max-width: 720px)").matches) {
+          document.querySelector("aside").scrollIntoView({ block: "start" });
+        }
+      });
+      strip.append(button);
+      if (!selected) showWork(work, button);
+    }
+  }
+</script>
+</html>
