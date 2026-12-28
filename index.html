@@ -15,7 +15,7 @@
   .intro p { font-size: clamp(1.05rem, 2vw, 1.4rem); }
   .projects { display: grid; gap: 24px; }
   article { padding: clamp(20px, 4vw, 44px); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; border-top: 5px solid; }
-  article:nth-child(even) figure { order: -1; }
+  article.game figure { order: -1; }
   figure { margin: 0; }
   figure img { display: block; width: 100%; }
   @font-face { font-family: Xingyu; src: url("../assets/Xingyu-VF.ttf") format("truetype"); }
@@ -30,7 +30,7 @@
   @media (max-width: 700px) {
     .projects { grid-template-columns: 1fr; }
     article { grid-template-columns: 1fr; gap: 16px; }
-    article:nth-child(even) figure { order: 0; }
+    article.game figure { order: 0; }
   }
 </style>
 <main>
@@ -53,6 +53,16 @@
       <a class="action" href="https://holdwoodd.github.io/LunarLander/">View the Moonlander project</a>
       </div>
       <figure><img src="https://holdwoodd.github.io/LunarLander/media/specialists_four_panel.gif" alt="Four spacecraft performing simulated landings"></figure>
+    </article>
+    <article class="moon" id="wikiart" style="grid-template-columns: 1fr">
+      <div>
+        <h2>Artist Classification on WikiArt</h2>
+        <p>April 2026 · Team project with Luoming Lin, Chengxuan Ma, and Xinyue Zhang</p>
+        <p>Our team compared classical classifiers and a pretrained ResNet-18 on 1,000 paintings by five artists. On our held-out test set, ResNet-18 reached <strong>74.0% accuracy</strong>, compared with <strong>63.5%</strong> for Random Forest, the strongest classical baseline.</p>
+        <p>I designed the research question, collected and curated the dataset, and developed and evaluated models including Gaussian Naive Bayes and ResNet-18. My teammates led feature engineering, including the handcrafted image descriptors used by the classical models.</p>
+        <a class="action" href="wikiart-report.pdf">Read the project report (PDF)</a> ·
+        <a class="action" href="https://github.com/HoldWoodd/wikiart-artist-classification-portfolio">View the public repository</a>
+      </div>
     </article>
     <article class="game">
       <div>
