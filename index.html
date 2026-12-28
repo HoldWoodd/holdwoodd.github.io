@@ -24,10 +24,7 @@
   h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.12; margin: 0 0 16px; }
   .moon { background: #dce5d4; border-color: #536c49; }
   .wikiart { background: #dfeaf7; border-color: #396a9e; }
-  .wikiart-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .wikiart-inputs img { aspect-ratio: 1; height: auto; }
-  .wikiart-results { grid-column: 1 / -1; }
-  .wikiart-results img { height: auto; }
+  .wikiart-figure img { height: auto; }
   .game { background: #25231c; border-color: #d9b977; color: #f4db9d; }
   .gallery { background: #e4e0f2; border-color: #665490; }
   .action { align-self: start; margin-top: auto; font-weight: 700; }
@@ -60,10 +57,7 @@
       <figure><img src="https://holdwoodd.github.io/LunarLander/media/specialists_four_panel.gif" alt="Four spacecraft performing simulated landings"></figure>
     </article>
     <article class="wikiart" id="wikiart">
-      <figure class="wikiart-inputs">
-        <img src="wikiart-monet-128.jpg" alt="Monet’s Water Lilies stretched to 128 by 128 pixels" width="128" height="128" loading="lazy">
-        <img src="wikiart-van-gogh-128.jpg" alt="Van Gogh’s Self-Portrait stretched to 128 by 128 pixels" width="128" height="128" loading="lazy">
-      </figure>
+      <figure class="wikiart-figure"><a href="wikiart-composite.png"><img src="wikiart-composite.png" alt="Two 128-pixel artwork inputs above the Random Forest tuning curves and confusion matrix" width="1276" height="784" loading="lazy"></a></figure>
       <div>
         <h2>Artist Classification on WikiArt</h2>
         <p>April 2026 · Team project with Luoming Lin, Chengxuan Ma, and Xinyue Zhang</p>
@@ -71,11 +65,6 @@
         <p>I designed the research question, collected and curated the dataset, and developed and evaluated models including Gaussian Naive Bayes and ResNet-18. My teammates led feature engineering, including the handcrafted image descriptors used by the classical models.</p>
         <a class="action" href="wikiart-report.pdf">Read the project report (PDF)</a> ·
         <a class="action" href="https://github.com/HoldWoodd/wikiart-artist-classification-portfolio">View the Repo</a>
-      </div>
-      <div class="wikiart-results">
-        <h3>Random Forest baseline</h3>
-        <p>With combined image features, validation accuracy peaked at a minimum leaf size of one. On the 200-image test set, the model correctly classified 34 of 40 Monet paintings and 14 of 40 Picasso paintings.</p>
-        <figure><img src="wikiart-rf-results.png" alt="Random Forest training and validation accuracy by minimum leaf size, alongside the five-class test confusion matrix" width="1276" height="496" loading="lazy"></figure>
       </div>
     </article>
     <article class="gallery">
